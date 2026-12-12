@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d6fb5"/>
+      <stop offset="0.38" stop-color="#5da6dc"/>
+      <stop offset="0.64" stop-color="#93c9ec"/>
+      <stop offset="0.82" stop-color="#c7e3f4"/>
+      <stop offset="1" stop-color="#e5f1f7"/>
+    </linearGradient>
+
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fffbe2" stop-opacity=".95"/>
+      <stop offset="0.45" stop-color="#fff4c4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff4c4" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#91cd52"/>
+      <stop offset="0.42" stop-color="#74b53b"/>
+      <stop offset="0.78" stop-color="#5a9a2c"/>
+      <stop offset="1" stop-color="#407c1f"/>
+    </linearGradient>
+
+    <linearGradient id="fore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b9a2d"/>
+      <stop offset="1" stop-color="#346b18"/>
+    </linearGradient>
+
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7c9b2"/>
+      <stop offset="1" stop-color="#7fa98f"/>
+    </linearGradient>
+
+    <filter id="cloudSoft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <pattern id="screenDither" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <rect x="0" y="0" width="1" height="1" fill="#0a2e1b" opacity=".07"/>
+      <rect x="2" y="2" width="1" height="1" fill="#ffffff" opacity=".08"/>
+    </pattern>
+
+    <pattern id="grassTexture" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M2 14 L4 9 M6 15 L7 11 M11 14 L13 10 M14 16 L15 12" stroke="#2f6a1c" stroke-opacity=".18" stroke-width="1"/>
+      <path d="M9 8 L10 5 M3 6 L4 3" stroke="#d9ef9d" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1260" cy="130" r="210" fill="url(#sun)"/>
+
+  <!-- облака -->
+  <g fill="#ffffff" opacity=".9" filter="url(#cloudSoft)">
+    <ellipse cx="250" cy="180" rx="92" ry="24"/>
+    <ellipse cx="300" cy="164" rx="56" ry="20"/>
+    <ellipse cx="200" cy="196" rx="48" ry="17"/>
+
+    <ellipse cx="700" cy="120" rx="78" ry="20"/>
+    <ellipse cx="742" cy="106" rx="40" ry="14"/>
+
+    <ellipse cx="1090" cy="205" rx="120" ry="30"/>
+    <ellipse cx="1140" cy="184" rx="66" ry="24"/>
+    <ellipse cx="1030" cy="222" rx="62" ry="19"/>
+
+    <ellipse cx="1450" cy="140" rx="82" ry="22"/>
+    <ellipse cx="1494" cy="124" rx="44" ry="16"/>
+
+    <ellipse cx="1285" cy="400" rx="98" ry="18"/>
+    <ellipse cx="1340" cy="386" rx="52" ry="14"/>
+    <ellipse cx="1220" cy="414" rx="46" ry="12"/>
+  </g>
+
+  <g fill="#e9f7ff" opacity=".55" filter="url(#cloudSoft)">
+    <ellipse cx="930" cy="300" rx="150" ry="15"/>
+    <ellipse cx="520" cy="265" rx="110" ry="11"/>
+    <ellipse cx="1420" cy="270" rx="120" ry="12"/>
+  </g>
+
+  <!-- дальние холмы -->
+  <path d="M1030 535 C1120 480 1240 466 1340 476 C1440 486 1530 470 1600 452 L1600 900 L1030 900 Z" fill="url(#far)" opacity=".72"/>
+  <path d="M1180 505 C1260 478 1350 472 1430 486 C1500 498 1560 486 1600 476 L1600 560 L1180 560 Z" fill="#6d987f" opacity=".35"/>
+
+  <!-- главный холм -->
+  <path d="M0 596 C190 468 420 382 690 354 C905 332 1120 396 1310 430 C1420 450 1510 434 1600 402 L1600 900 L0 900 Z" fill="url(#hill)"/>
+  <path d="M0 612 C190 486 430 402 690 374 C900 352 1110 412 1300 446 C1415 466 1515 452 1600 420 L1600 470 C1500 502 1410 516 1300 496 C1110 462 900 402 690 424 C430 452 190 536 0 662 Z" fill="#a4d86a" opacity=".35"/>
+
+  <!-- передний план -->
+  <path d="M0 760 C300 704 620 706 900 728 C1120 744 1370 722 1600 656 L1600 900 L0 900 Z" fill="url(#fore)"/>
+  <path d="M0 786 C320 740 660 744 940 766 C1180 784 1400 760 1600 708 L1600 776 C1400 826 1160 842 920 824 C640 802 320 802 0 846 Z" fill="#2f6416" opacity=".45"/>
+
+  <rect width="1600" height="900" fill="url(#grassTexture)" opacity=".7"/>
+
+  <!-- мелкие цветы на переднем плане -->
+  <g fill="#efe36a" opacity=".8">
+    <rect x="120" y="818" width="4" height="4"/><rect x="132" y="828" width="3" height="3"/>
+    <rect x="210" y="796" width="4" height="4"/><rect x="286" y="822" width="3" height="3"/>
+    <rect x="380" y="806" width="4" height="4"/><rect x="470" y="832" width="3" height="3"/>
+    <rect x="560" y="798" width="4" height="4"/><rect x="660" y="826" width="3" height="3"/>
+    <rect x="760" y="810" width="4" height="4"/><rect x="880" y="834" width="3" height="3"/>
+    <rect x="1010" y="806" width="4" height="4"/><rect x="1150" y="828" width="3" height="3"/>
+    <rect x="1300" y="800" width="4" height="4"/><rect x="1440" y="822" width="3" height="3"/>
+  </g>
+
+  <!-- мягкая пиксельная сетка старых мониторов -->
+  <rect width="1600" height="900" fill="url(#screenDither)"/>
+</svg>

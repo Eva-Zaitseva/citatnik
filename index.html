@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цитатник — архив мыслей</title>
+  <meta name="description" content="Цитатник — архив цитат: лента с фильтрами, рейтинг, цитата дня и экспорт в картинку.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+  <link rel="stylesheet" href="banner/banner.css">
+</head>
+<body data-page="feed">
+  <a class="skip-link" href="#feed">Перейти к цитатам</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <!-- Пиксель-арт баннер: случайный пейзаж рисуется в banner/banner.js -->
+  <section class="banner" aria-label="Цитатник — архив мыслей">
+    <canvas class="banner__art" aria-hidden="true"></canvas>
+
+    <div class="banner__inner">
+      <p class="banner__kicker">C:\CITATNIK\INDEX&gt; архив мыслей · тема 32</p>
+      <h1 class="banner__title">Цитатник</h1>
+      <p class="banner__sub">цитата дня · мотивация · юмор · рейтинг · .txt / png</p>
+    </div>
+
+    <button class="banner__reroll" type="button" id="bannerReroll" aria-label="Сгенерировать другой пейзаж">↻ пейзаж</button>
+  </section>
+
+  <div class="shell">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main" id="top">
+      <section class="panel panel--daily" id="daily" aria-labelledby="dailyLabel">
+        <div class="panel__head">
+          <span id="dailyLabel">Цитата дня</span>
+          <span class="panel__meta" id="dailyDate"></span>
+        </div>
+        <div class="daily__body">
+          <blockquote class="daily__quote" id="dailyText"></blockquote>
+          <div class="daily__meta">
+            <div class="daily__who">
+              <span class="daily__avatar" id="dailyAvatar" aria-hidden="true">“</span>
+              <div class="daily__by">
+                <p class="daily__author" id="dailyAuthor"></p>
+                <p class="daily__source" id="dailySource"></p>
+              </div>
+            </div>
+            <div class="daily__actions">
+              <button class="btn" id="dailyShuffle" type="button">другая</button>
+              <button class="btn" id="dailyCopy" type="button">скопировать</button>
+              <button class="btn" id="dailyTxt" type="button">скачать .txt</button>
+              <button class="btn btn--cta" id="dailyImage" type="button">скачать png</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tools">
+        <label class="search" for="search">
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="поиск по тексту, автору или тегу (мотивация, юмор)…" autocomplete="off" spellcheck="false">
+          <kbd class="search__hint">/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="visually-hidden">Сортировка</span>
+          <select id="sort" class="select">
+            <option value="new">сначала новые</option>
+            <option value="top">по рейтингу</option>
+            <option value="old">сначала старые</option>
+            <option value="random">вперемешку</option>
+          </select>
+        </label>
+        <button class="btn tools__add" id="addBtn2" type="button">+ цитата</button>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Фильтр по тегам"></div>
+
+      <section class="panel panel--feed" aria-labelledby="feedLabel">
+        <div class="panel__head">
+          <span id="feedLabel">Лента цитат</span>
+          <span class="panel__meta" id="feedCount"></span>
+        </div>
+        <div class="feed" id="feed"></div>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty__icon" aria-hidden="true">“</p>
+          <h3>Записей не найдено</h3>
+          <p>Попробуйте другой запрос или сбросьте фильтры.</p>
+          <button class="btn" id="resetBtn" type="button">сбросить фильтры</button>
+        </div>
+
+        <nav class="pages" id="pages" aria-label="Страницы ленты" hidden></nav>
+      </section>
+
+      <p class="hint"><kbd>/</kbd> — быстрый поиск · <kbd>esc</kbd> — сброс строки</p>
+    </main>
+
+    <aside class="side side--right" aria-label="Дополнительно">
+      <section class="panel" id="top-authors">
+        <div class="panel__head"><span>Топ авторов</span></div>
+        <div class="panel__body">
+          <ol class="top-authors" id="topAuthors"></ol>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span>Обновления</span></div>
+        <div class="panel__body">
+          <ul class="updates">
+            <li><span>23.11</span> цитата дня и .txt / png</li>
+            <li><span>21.11</span> поиск и фильтр по тегам</li>
+            <li><span>18.11</span> генератор карточек png</li>
+            <li><span>12.11</span> рейтинг и голоса</li>
+            <li><span>01.11</span> старт архива</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span>Гостевая</span><span class="panel__meta">2</span></div>
+        <div class="panel__body">
+          <ul class="guestbook">
+            <li>
+              <p class="guestbook__meta"><b>karla</b> <span>23.11</span></p>
+              <p class="guestbook__text">Захожу каждое утро за цитатой дня. Спасибо :-)</p>
+            </li>
+            <li>
+              <p class="guestbook__meta"><b>dmitry</b> <span>19.11</span></p>
+              <p class="guestbook__text">Экспорт в PNG — топ. Уже поставил на стену.</p>
+            </li>
+          </ul>
+          <a class="btn guestbook__btn" href="guestbook.html">оставить запись</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span>О проекте</span></div>
+        <div class="panel__body">
+          <p class="side-note">Архив цитат: цитата дня, поиск по авторам и тегам, рейтинг и экспорт в текст или картинку.</p>
+          <p class="webring"><a href="about.html">←</a> веб-кольцо «Мысли» <a href="about.html">→</a></p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+  <script src="banner/banner.js"></script>
+</body>
+</html>

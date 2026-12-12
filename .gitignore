@@ -1,0 +1,25 @@
+# Локальные и служебные файлы
+_qa.html
+_preview.html
+concepts/
+screenshots/
+.dist/
+styles.css
+
+# Учебные материалы и отчёты
+*.docx
+*.pdf
+*.zip
+temy.docx
+тема 32.png
+
+# Временные файлы Office / Word
+*.tmp
+~$*
+~WRL*
+
+# Редакторы и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

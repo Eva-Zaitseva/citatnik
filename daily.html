@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цитата дня — Цитатник</title>
+  <meta name="description" content="Цитата дня из архива «Цитатник»: свежая мысль каждые сутки, копирование и экспорт в PNG.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+</head>
+<body data-page="daily">
+  <a class="skip-link" href="#main">Перейти к цитате</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <section class="pagehead" aria-labelledby="pageTitle">
+    <p class="pagehead__kicker">C:\CITATNIK\DAILY&gt; раздел 01 · каждый день новая</p>
+    <h1 class="pagehead__title" id="pageTitle">Цитата дня</h1>
+    <p class="pagehead__sub">одна мысль на сутки · до 00:00 по местному времени</p>
+  </section>
+
+  <div class="shell shell--two">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main main--page" id="main">
+      <section class="panel panel--daily" aria-labelledby="dailyLabel">
+        <div class="panel__head">
+          <span id="dailyLabel">Сегодня</span>
+          <span class="panel__meta" id="dailyDate"></span>
+        </div>
+        <div class="daily__body">
+          <blockquote class="daily__quote" id="dailyText"></blockquote>
+          <div class="daily__meta">
+            <div class="daily__who">
+              <span class="daily__avatar" id="dailyAvatar" aria-hidden="true">“</span>
+              <div class="daily__by">
+                <p class="daily__author" id="dailyAuthor"></p>
+                <p class="daily__source" id="dailySource"></p>
+              </div>
+            </div>
+            <div class="daily__actions">
+              <button class="btn" id="dailyShuffle" type="button">другая</button>
+              <button class="btn" id="dailyCopy" type="button">скопировать</button>
+              <button class="btn" id="dailyTxt" type="button">скачать .txt</button>
+              <button class="btn btn--cta" id="dailyImage" type="button">скачать png</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="moreLabel">
+        <div class="panel__head">
+          <span id="moreLabel">Ещё из архива</span>
+          <span class="panel__meta">случайная выборка</span>
+        </div>
+        <div class="mini-grid" id="dailyMore"></div>
+      </section>
+
+      <p class="hint">цитата дня фиксируется на сутки · «другая» выбирает случайную из архива</p>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

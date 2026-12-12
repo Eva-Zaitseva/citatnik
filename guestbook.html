@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гостевая — Цитатник</title>
+  <meta name="description" content="Гостевая книга сайта «Цитатник»: оставьте отзыв, предложите цитату или просто поздоровайтесь.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+</head>
+<body data-page="guestbook">
+  <a class="skip-link" href="#main">Перейти к гостевой</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <section class="pagehead" aria-labelledby="pageTitle">
+    <p class="pagehead__kicker">C:\CITATNIK\GUEST&gt; раздел 03 · обратная связь</p>
+    <h1 class="pagehead__title" id="pageTitle">Гостевая</h1>
+    <p class="pagehead__sub">записи хранятся локально в браузере · <span id="guestCount">0</span> сообщений</p>
+  </section>
+
+  <div class="shell shell--two">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main main--page" id="main">
+      <div class="gb-layout">
+        <section class="panel" aria-labelledby="gbLabel">
+          <div class="panel__head">
+            <span id="gbLabel">Записи</span>
+            <span class="panel__meta">сначала новые</span>
+          </div>
+          <div class="gb-list" id="guestList"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="gbFormLabel">
+          <div class="panel__head">
+            <span id="gbFormLabel">Оставить запись</span>
+          </div>
+          <form class="gb-form" id="guestForm" novalidate>
+            <label class="field">
+              <span>Имя<em>*</em></span>
+              <input name="name" type="text" required maxlength="40" placeholder="как вас зовут?" autocomplete="nickname">
+            </label>
+            <label class="field">
+              <span>Сообщение<em>*</em></span>
+              <textarea name="text" rows="5" required maxlength="500" placeholder="Что думаете о сайте? Можно предложить цитату."></textarea>
+            </label>
+            <button class="btn btn--cta" type="submit">отправить</button>
+            <p class="gb-form__note">Без регистрации. Свою запись можно удалить, если совпадает имя профиля.</p>
+          </form>
+        </section>
+      </div>
+
+      <p class="hint">вежливость — тоже своего рода искусство</p>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

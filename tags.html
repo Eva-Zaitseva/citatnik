@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги — Цитатник</title>
+  <meta name="description" content="Все теги архива «Цитатник»: мотивация, юмор, мудрость, жизнь, творчество и другие.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+</head>
+<body data-page="tags">
+  <a class="skip-link" href="#main">Перейти к тегам</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <section class="pagehead" aria-labelledby="pageTitle">
+    <p class="pagehead__kicker">C:\CITATNIK\TAGS&gt; раздел 02 · навигация по смыслу</p>
+    <h1 class="pagehead__title" id="pageTitle">Теги</h1>
+    <p class="pagehead__sub">все темы архива · нажмите на карточку, чтобы открыть ленту</p>
+  </section>
+
+  <div class="shell shell--two">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main main--page" id="main">
+      <section class="panel" aria-labelledby="tagsLabel">
+        <div class="panel__head">
+          <span id="tagsLabel">Все теги</span>
+          <span class="panel__meta" id="tagsCount">—</span>
+        </div>
+
+        <div class="page-tools">
+          <label class="search" for="tagSearch">
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="tagSearch" type="search" placeholder="найти тег…" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="tags-grid" id="tagCards"></div>
+      </section>
+
+      <p class="hint">теги назначаются при добавлении цитаты · до 5 тегов на запись</p>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

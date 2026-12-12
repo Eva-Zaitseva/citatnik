@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте — Цитатник</title>
+  <meta name="description" content="О проекте «Цитатник»: как работает цитата дня, поиск, рейтинг, гостевая и экспорт цитат в текст и PNG.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <section class="pagehead" aria-labelledby="pageTitle">
+    <p class="pagehead__kicker">C:\CITATNIK\README&gt; раздел 05 · readme</p>
+    <h1 class="pagehead__title" id="pageTitle">О проекте</h1>
+    <p class="pagehead__sub">цитатник · лабораторная работа · тема 32</p>
+  </section>
+
+  <div class="shell shell--two">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main main--page" id="main">
+      <section class="panel" aria-labelledby="aboutLabel">
+        <div class="panel__head">
+          <span id="aboutLabel">Что это такое</span>
+          <span class="panel__meta">v2.1</span>
+        </div>
+        <div class="prose">
+          <p><b>«Цитатник»</b> — небольшой архив мыслей с цитатой дня, поиском, рейтингом и экспортом в картинку. Сделан вручную на HTML, CSS и чистом JavaScript, без фреймворков и сборки. Всё оформление — тема Windows 98: серые окна с объёмными рамками, зелёная шапка, пиксельные аватары и анимированный баннер.</p>
+          <p>Данные хранятся в браузере (localStorage): цитаты, которые вы добавили, ваши оценки, профиль и записи в гостевой. Сервера нет, поэтому архив у каждого свой.</p>
+
+          <h2>Что умеет</h2>
+          <div class="features">
+            <div class="feature"><b>Цитата дня</b><span>Выбирается один раз в сутки по местной дате и остаётся неизменной до полуночи.</span></div>
+            <div class="feature"><b>Поиск</b><span>По тексту, автору, источнику и тегам. Подсветка совпадений и фильтр по тегам.</span></div>
+            <div class="feature"><b>Рейтинг</b><span>Лайк или дизлайк, счётчик и сортировка «по рейтингу».</span></div>
+            <div class="feature"><b>Экспорт</b><span>Копирование в буфер, скачивание .txt и PNG 1080×1080 для соцсетей.</span></div>
+            <div class="feature"><b>Гостевая</b><span>Записи без регистрации, удаление своих сообщений.</span></div>
+            <div class="feature"><b>Адаптив</b><span>Три колонки на десктопе, две на планшете, одна на телефоне.</span></div>
+          </div>
+
+          <h2>Архив в цифрах</h2>
+          <dl class="stats stats--wide">
+            <div><dt>Цитат</dt><dd id="aboutQuotes">0</dd></div>
+            <div><dt>Авторов</dt><dd id="aboutAuthors">0</dd></div>
+            <div><dt>Лайков</dt><dd id="aboutLikes">0</dd></div>
+          </dl>
+
+          <h2>Горячие клавиши</h2>
+          <ul>
+            <li><kbd>/</kbd> — перейти к поиску в ленте;</li>
+            <li><kbd>esc</kbd> — очистить строку поиска;</li>
+            <li><kbd>tab</kbd> — навигация по кнопкам и ссылкам.</li>
+          </ul>
+
+          <h2>Технологии</h2>
+          <p>HTML5, CSS3 (сетки, кастомные свойства, пиксельные текстуры), ванильный JavaScript, Canvas 2D для баннера и экспорта PNG, Web Storage для данных. Шрифт Handjet лежит локально в <code>assets/fonts</code>, поэтому сайт работает без интернета.</p>
+
+          <h2>Структура</h2>
+          <ul>
+            <li><code>index.html</code> — лента цитат;</li>
+            <li><code>daily.html</code> — цитата дня;</li>
+            <li><code>tags.html</code> — все теги;</li>
+            <li><code>guestbook.html</code> — гостевая;</li>
+            <li><code>login.html</code> — локальный профиль;</li>
+            <li><code>win98.css</code> — визуальная тема Windows 98;</li>
+            <li><code>layout.js</code> — общие шапка, подвал, модалка;</li>
+            <li><code>app.js</code> — логика и экспорт;</li>
+            <li><code>banner/banner.js</code> — пиксельные сцены баннера.</li>
+          </ul>
+
+          <h2>Обратная связь</h2>
+          <p>Нашли ошибку, странный перенос строки или хотите предложить цитату — <a href="guestbook.html">оставьте запись в гостевой</a>. Это локальная копия сайта, поэтому сообщение увидите только вы, но привычка хорошая.</p>
+        </div>
+      </section>
+
+      <p class="hint">© 2003–2026 · сделано вручную · без трекеров и фреймворков</p>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

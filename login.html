@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Цитатник</title>
+  <meta name="description" content="Локальный профиль «Цитатник»: имя для гостевой и своих цитат, без пароля и сервера.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="win98.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Перейти к форме</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <section class="pagehead" aria-labelledby="pageTitle">
+    <p class="pagehead__kicker">C:\CITATNIK\USER&gt; раздел 04 · локальный профиль</p>
+    <h1 class="pagehead__title" id="pageTitle">Вход</h1>
+    <p class="pagehead__sub">без пароля · без сервера · данные только в этом браузере</p>
+  </section>
+
+  <div class="shell shell--two">
+    <aside class="side side--left" id="site-rail" aria-label="Профиль и навигация"></aside>
+
+    <main class="main main--page" id="main">
+      <section class="panel" id="authGuest" aria-labelledby="authLabel">
+        <div class="panel__head">
+          <span id="authLabel">Представьтесь</span>
+          <span class="panel__meta">шаг 1 из 1</span>
+        </div>
+        <form class="auth-form" id="authForm" novalidate>
+          <div class="field">
+            <span>Ваше имя<em>*</em></span>
+            <input name="name" type="text" required minlength="2" maxlength="40" placeholder="например, karla" autocomplete="nickname">
+            <small>Имя увидят в гостевой и рядом с вашими цитатами.</small>
+          </div>
+          <button class="btn btn--cta" type="submit">сохранить профиль</button>
+          <p class="auth-form__note">Это не настоящая авторизация: профиль хранится в localStorage и нужен, чтобы подписывать цитаты и записи.</p>
+        </form>
+      </section>
+
+      <section class="panel" id="authUser" aria-labelledby="authUserLabel" hidden>
+        <div class="panel__head">
+          <span id="authUserLabel">Ваш профиль</span>
+          <span class="panel__meta">локальный</span>
+        </div>
+        <div class="auth-card">
+          <span class="auth-card__avatar" id="authInitial" aria-hidden="true">Г</span>
+          <p class="auth-card__name" id="authName">—</p>
+          <p class="auth-card__since">в архиве с <span id="authSince">—</span></p>
+          <div class="auth-card__stats">
+            <div class="auth-card__stat"><b id="authQuotes">0</b><span>ваших цитат</span></div>
+            <div class="auth-card__stat"><b id="authVotes">0</b><span>оценок</span></div>
+          </div>
+          <div class="auth-card__actions">
+            <a class="btn btn--cta" href="index.html">к ленте</a>
+            <button class="btn" id="authLogout" type="button">выйти</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint">профиль можно сменить в любой момент · пароль не требуется</p>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
