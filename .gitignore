@@ -6,6 +6,10 @@ screenshots/
 .dist/
 styles.css
 
+# Локальное серверное окружение ЛР4 (NGINX / PHP / PostgreSQL)
+server/
+dev/
+
 # Учебные материалы и отчёты
 *.docx
 *.pdf
