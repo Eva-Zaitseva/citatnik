@@ -135,7 +135,7 @@
           </nav>
 
           <div class="head__right">
-            <span class="online"><i class="led" aria-hidden="true"></i>3 ONLINE</span>
+            <span class="online"><i class="led" aria-hidden="true"></i>7 ONLINE</span>
             <a class="head__user" href="login.html" title="Профиль">
               <span class="head__user-ico" aria-hidden="true">◈</span>
               <span data-user-name>${esc(userName)}</span>
