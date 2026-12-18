@@ -40,7 +40,21 @@ page_open('guestbook', 'Гостевая', $stats, $user, [
                     <?php $own = $user && $entry['user_id'] && (int) $entry['user_id'] === (int) $user['id']; ?>
                     <article class="gb-item">
                         <div class="gb-item__head">
-                            <span class="gb-item__user"><b><?= e($entry['name']) ?></b> <time datetime="<?= e((string) $entry['added_at']) ?>"><?= e(format_date((string) $entry['added_at'])) ?></time></span>
+                            <div class="gb-item__author">
+                                <?php if (!empty($entry['user_id'])): ?>
+                                    <a href="profile.php?id=<?= (int) $entry['user_id'] ?>" aria-hidden="true" tabindex="-1">
+                                        <img class="gb-item__avatar" src="<?= e(user_avatar($entry['avatar_key'] ?? '', $entry['name'])) ?>" alt="" width="30" height="30" loading="lazy">
+                                    </a>
+                                <?php endif; ?>
+                                <span class="gb-item__user">
+                                    <?php if (!empty($entry['user_id'])): ?>
+                                        <a href="profile.php?id=<?= (int) $entry['user_id'] ?>"><b><?= e($entry['name']) ?></b></a>
+                                    <?php else: ?>
+                                        <b><?= e($entry['name']) ?></b>
+                                    <?php endif; ?>
+                                    <time datetime="<?= e((string) $entry['added_at']) ?>"><?= e(format_date((string) $entry['added_at'])) ?></time>
+                                </span>
+                            </div>
                             <?php if ($own): ?>
                                 <form class="gb-delete-form" method="post" action="actions.php">
                                     <?= csrf_field() ?>

@@ -1061,6 +1061,368 @@
     R(c, x + 1 - step, y - 2, 1, 2, C.dark);
   }
 
+  /* ---------- новые сцены ---------- */
+
+  // Северное сияние: цветные ленты в небе, силуэты елей и огонёк лагеря.
+  function aurora(W, H) {
+    const horizon = Math.round(H * 0.74);
+    const stars = makeStars(W, Math.max(4, horizon - 8), 0.16);
+    const ribbons = [
+      { y: Math.round(H * 0.14), amp: Math.max(4, Math.round(H * 0.12)), len: Math.max(10, Math.round(H * 0.48)), freq: 0.038, phase: 0.2, col: C.green, alpha: 0.26, speed: 0.9 },
+      { y: Math.round(H * 0.20), amp: Math.max(3, Math.round(H * 0.16)), len: Math.max(8, Math.round(H * 0.38)), freq: 0.028, phase: 2.4, col: C.soft, alpha: 0.20, speed: 0.6 },
+      { y: Math.round(H * 0.10), amp: Math.max(3, Math.round(H * 0.10)), len: Math.max(7, Math.round(H * 0.30)), freq: 0.05, phase: 4.1, col: C.lime, alpha: 0.14, speed: 1.2 },
+    ];
+    const pines = [];
+    for (let i = 0; i < Math.max(5, Math.round(W / 34)); i++) {
+      pines.push({ x: rnd(-4, W + 4), base: horizon + irnd(2, 5), h: irnd(5, Math.max(6, Math.round(H * 0.24))), c: pick([C.deep, C.dark]) });
+    }
+    const campX = Math.round(W * 0.16);
+
+    return {
+      id: 'aurora',
+      name: 'сияние',
+      draw(c, t) {
+        drawStars(c, stars, t);
+
+        for (const r of ribbons) {
+          for (let x = 0; x < W; x += 2) {
+            const y = r.y + Math.sin(x * r.freq + t * r.speed + r.phase) * r.amp + Math.sin(x * r.freq * 2.7 - t * 0.5) * 2;
+            const len = r.len * (0.65 + 0.35 * Math.sin(x * r.freq * 1.8 + t * 0.4 + r.phase));
+            c.globalAlpha = r.alpha * (0.55 + 0.45 * Math.sin(x * 0.07 + t * 0.7 + r.phase));
+            R(c, x, Math.max(0, y), 2, Math.max(2, Math.round(len)), r.col);
+          }
+        }
+        c.globalAlpha = 1;
+
+        drawHill(c, W, H, horizon, Math.round(H * 0.05), 0.026, 1.2, C.deep);
+        drawHill(c, W, H, horizon + 3, Math.round(H * 0.04), 0.045, 3.4, C.dark);
+        for (const p of pines) drawPine(c, p.x, p.base, p.h, p.c);
+
+        // лагерь у подножия холма
+        R(c, campX - 3, H - 7, 7, 5, C.dark);
+        R(c, campX - 2, H - 9, 5, 2, C.mid);
+        R(c, campX - 1, H - 10, 3, 1, C.mid);
+        R(c, campX, H - 7, 2, 4, C.deep);
+        const flick = Math.sin(t * 5.2) > 0;
+        R(c, campX + 9, H - 5 - (flick ? 3 : 2), 2, flick ? 3 : 2, C.base);
+        R(c, campX + 8, H - 4, 1, 2, C.lime);
+        R(c, campX + 11, H - 4, 1, 2, C.soft);
+        c.globalAlpha = 0.1 + (flick ? 0.05 : 0);
+        pxCircle(c, campX + 9, H - 5, 5, C.green);
+        c.globalAlpha = 1;
+        R(c, campX + 7, H - 2, 6, 1, C.line);
+      },
+    };
+  }
+
+  // Воздушные шары над холмами.
+  function balloon(W, H) {
+    const horizon = Math.round(H * 0.80);
+    const stars = makeStars(W, Math.max(4, horizon - 8), 0.08);
+    const clouds = makeClouds(W, 3, Math.max(4, Math.round(H * 0.26)), 4);
+    const balloons = [
+      { x: rnd(0, W * 0.5), y: irnd(6, Math.max(7, Math.round(H * 0.32))), v: rnd(2.5, 4.5), s: 2, col: C.soft, stripe: C.green, p: rnd(0, 6.28) },
+      { x: rnd(W * 0.2, W * 0.8), y: irnd(4, Math.max(5, Math.round(H * 0.22))), v: rnd(1.5, 3), s: 3, col: C.green, stripe: C.lime, p: rnd(0, 6.28) },
+      { x: rnd(W * 0.3, W), y: irnd(Math.round(H * 0.18), Math.max(8, Math.round(H * 0.4))), v: rnd(3, 5), s: 2, col: C.base, stripe: C.soft, p: rnd(0, 6.28) },
+    ];
+    const trees = [];
+    for (let i = 0; i < Math.max(5, Math.round(W / 45)); i++) {
+      trees.push({ x: Math.round((i + 0.5) * (W / Math.max(5, Math.round(W / 45))) + rnd(-5, 5)), h: irnd(4, 8) });
+    }
+
+    return {
+      id: 'balloon',
+      name: 'шары',
+      draw(c, t) {
+        drawStars(c, stars, t);
+        drawSun(c, Math.round(W * 0.84), Math.max(6, Math.round(horizon * 0.26)), Math.max(3, Math.round(H * 0.08)), t);
+        drawClouds(c, clouds, t, W);
+
+        for (const b of balloons) {
+          const x = wrap(b.x + t * b.v, -24, W + 24);
+          const y = b.y + Math.round(Math.sin(t * 0.55 + b.p) * 2);
+          drawBalloon(c, Math.round(x), y, b.s, b.col, b.stripe, t);
+        }
+
+        drawHill(c, W, H, horizon, Math.round(H * 0.05), 0.022, 1.5, C.deep);
+        drawHill(c, W, H, horizon + 4, Math.round(H * 0.045), 0.038, 3.1, C.dark);
+        for (const tr of trees) drawPine(c, tr.x, H - 2, tr.h, C.mid);
+      },
+    };
+  }
+
+  function drawBalloon(c, x, y, s, col, stripe, t) {
+    const r = 4 + s;
+    for (let dy = -r; dy <= r; dy++) {
+      const q = dy / r;
+      let half = Math.round(r * 0.82 * Math.sqrt(Math.max(0, 1 - q * q)));
+      if (q > 0.55) half = Math.max(1, half - Math.round((q - 0.55) * r * 1.2));
+      const isStripe = Math.abs(dy) < r * 0.6 && Math.round((dy + r) / 2) % 3 === 1;
+      if (half <= 0) continue;
+      R(c, x - half, y + dy, half * 2 + 1, 1, isStripe ? stripe : col);
+      if (!isStripe && half > 2) R(c, x - half, y + dy, Math.max(1, Math.round(half * 0.45)), 1, C.glow);
+    }
+    R(c, x - 1, y + r - 1, 3, 1, C.soft);
+    const by = y + r + 4;
+    R(c, x - 2, by, 5, 4, C.dim);
+    R(c, x - 2, by, 5, 1, C.base);
+    R(c, x - 1, by - 1, 3, 1, C.line);
+    R(c, x - 1, y + r + 1, 1, 2, C.dim);
+    R(c, x + 1, y + r + 1, 1, 2, C.dim);
+    R(c, x + 2, by + 4, 1, 1, Math.sin(t * 2 + x) > 0 ? C.bright : C.dim);
+  }
+
+  // Мельница: вращающиеся лопасти, полосы поля и тюльпаны.
+  function windmill(W, H) {
+    const horizon = Math.round(H * 0.76);
+    const stars = makeStars(W, Math.max(4, horizon - 8), 0.06);
+    const clouds = makeClouds(W, 3, Math.max(4, Math.round(H * 0.25)), 4);
+    const birds = [];
+    for (let i = 0; i < 3; i++) birds.push({ x: rnd(0, W), y: rnd(4, Math.max(5, Math.round(horizon * 0.35))), v: rnd(3, 6), p: rnd(0, 6.28) });
+    const millX = Math.round(W * 0.7);
+    const millBase = horizon + 4;
+    const millH = Math.max(12, Math.round(H * 0.36));
+    const tulips = [];
+    for (let i = 0; i < Math.max(8, Math.round(W / 18)); i++) {
+      tulips.push({ x: rnd(3, W - 3), y: H - irnd(2, 5), c: pick([C.soft, C.lime, C.bright]) });
+    }
+
+    return {
+      id: 'windmill',
+      name: 'мельница',
+      draw(c, t) {
+        drawStars(c, stars, t);
+        drawSun(c, Math.round(W * 0.2), Math.max(6, Math.round(horizon * 0.3)), Math.max(3, Math.round(H * 0.08)), t);
+        drawClouds(c, clouds, t, W);
+        for (const b of birds) {
+          const x = wrap(b.x + t * b.v, -8, W + 8);
+          drawBird(c, x, b.y + Math.round(Math.sin(t * 0.8 + b.p)), t, C.base);
+        }
+
+        drawHill(c, W, H, horizon - 1, Math.round(H * 0.05), 0.022, 1.4, C.deep);
+        drawHill(c, W, H, horizon + 2, Math.round(H * 0.04), 0.035, 3.2, C.dark);
+
+        for (let band = 0; band < 3; band++) {
+          const y0 = horizon + 5 + band * Math.max(2, Math.round((H - horizon - 6) / 3));
+          const step = 13 + band * 3;
+          const off = wrap(t * (4 + band * 2), 0, step);
+          for (let x = -step + off; x < W + step; x += step) R(c, x, y0, 7 + band, 1, band % 2 ? C.line : C.mid);
+        }
+
+        drawWindmill(c, millX, millBase, millH, t);
+
+        for (const tl of tulips) {
+          const sway = Math.round(Math.sin(t * 2 + tl.x * 0.3));
+          R(c, tl.x + sway, tl.y, 1, 2, C.mid);
+          R(c, tl.x - 1 + sway, tl.y - 1, 2, 2, tl.c);
+        }
+      },
+    };
+  }
+
+  function drawWindmill(c, x, baseY, h, t) {
+    const top = baseY - h;
+    for (let i = 0; i < h; i++) {
+      const half = Math.round(2 + (i / h) * 3);
+      R(c, x - half, top + i, half * 2 + 1, 1, i < 3 ? C.base : C.dim);
+      R(c, x - half, top + i, 1, 1, i < 3 ? C.glow : C.line);
+    }
+    R(c, x - 4, top - 2, 9, 2, C.dark);
+    R(c, x - 3, top - 3, 7, 1, C.mid);
+    R(c, x - 2, top - 4, 5, 1, C.dark);
+    R(c, x - 1, baseY - 4, 3, 4, C.deep);
+    R(c, x, top + 3, 2, 2, C.bright);
+
+    const cx = x;
+    const cy = top - 1;
+    const ang = t * 1.15;
+    for (let b = 0; b < 4; b++) {
+      const a = ang + (b * Math.PI) / 2;
+      const maxD = Math.max(5, Math.round(h * 0.62));
+      for (let d = 2; d < maxD; d++) {
+        const px = Math.round(cx + Math.cos(a) * d);
+        const py = Math.round(cy + Math.sin(a) * d * 0.9);
+        if (d > maxD * 0.66) R(c, px, py, 2, 2, C.base);
+        else R(c, px, py, 1, 2, C.dim);
+        if (d % 4 === 0) R(c, px + 1, py + 1, 1, 1, C.soft);
+      }
+    }
+    R(c, cx - 1, cy - 1, 3, 3, C.lime);
+    R(c, cx, cy, 1, 1, C.bright);
+  }
+
+  // Водопад: струи, брызги, туман и горное озеро.
+  function waterfall(W, H) {
+    const poolY = Math.round(H * 0.72);
+    const cliffX = Math.round(W * 0.6);
+    const cliffTop = Math.round(H * 0.2);
+    const fallX = cliffX + 5;
+    const fallW = 10;
+    const stars = makeStars(W, Math.max(4, cliffTop - 2), 0.1);
+    const clouds = makeClouds(W, 3, Math.max(4, Math.round(cliffTop * 0.8)), 3);
+    const pines = [];
+    for (let i = 0; i < Math.max(3, Math.round(W / 70)); i++) {
+      pines.push({ x: rnd(3, Math.max(4, cliffX - 10)), base: poolY + irnd(2, 4), h: irnd(6, 12) });
+    }
+    const streaks = [];
+    for (let i = 0; i < 18; i++) streaks.push({ x: irnd(0, fallW - 1), off: rnd(0, H), len: irnd(2, 5) });
+    const mist = [];
+    for (let i = 0; i < 10; i++) mist.push({ x: rnd(-fallW, fallW * 2), p: rnd(0, 6.28) });
+
+    return {
+      id: 'waterfall',
+      name: 'водопад',
+      draw(c, t) {
+        drawStars(c, stars, t);
+        drawSun(c, Math.round(W * 0.16), Math.max(5, Math.round(cliffTop * 0.55)), Math.max(3, Math.round(H * 0.07)), t);
+        drawClouds(c, clouds, t, W);
+
+        drawHill(c, W, H, poolY - 3, Math.round(H * 0.07), 0.02, 1.2, C.deep);
+
+        for (let x = cliffX; x < W; x++) {
+          const edge = cliffTop + Math.round((x - cliffX) * 0.14) + Math.round(Math.sin(x * 0.35) * 2);
+          R(c, x, edge, 1, H - edge, C.dark);
+          R(c, x, edge, 1, Math.max(1, Math.round(H * 0.05)), C.mid);
+          if (x % 3 === 0) R(c, x, edge + irnd(3, 10), 1, 1, C.line);
+        }
+
+        R(c, fallX - 2, cliffTop + 1, fallW + 4, 2, C.soft);
+        R(c, fallX, cliffTop + 2, fallW, poolY - cliffTop, C.base);
+        R(c, fallX, cliffTop + 2, 2, poolY - cliffTop, C.glow);
+        R(c, fallX + fallW - 2, cliffTop + 2, 2, poolY - cliffTop, C.dim);
+        for (const s of streaks) {
+          const y = wrap(cliffTop + 2 + s.off + t * 26, cliffTop + 2, poolY);
+          R(c, fallX + s.x, y, 1, s.len, s.x % 3 === 0 ? C.bright : C.glow);
+        }
+
+        R(c, 0, poolY, W, H - poolY, C.deep);
+        R(c, 0, poolY, W, 1, C.base);
+        for (let band = 0; band < 3; band++) {
+          const y0 = poolY + 2 + band * Math.max(2, Math.round((H - poolY - 3) / 3));
+          const step = 12 + band * 4;
+          const off = wrap(t * (5 + band * 2), 0, step);
+          const len = 3 + band * 2;
+          for (let x = -step + off; x < W + step; x += step) {
+            const yy = y0 + Math.round(Math.sin(x * 0.25 + t * (1 + band * 0.4)));
+            R(c, x, yy, len, 1, band % 2 ? C.line : C.dim);
+          }
+        }
+        for (let i = 0; i < Math.max(4, Math.round(fallW / 2)); i++) {
+          const ph = (t * 2 + i / 5) % 1;
+          const fx = fallX - 2 + Math.round(Math.sin(i * 2.1 + t * 2) * fallW);
+          R(c, fx, poolY - 1 - Math.round(ph * 2), 2, 1, C.glow);
+        }
+        for (const m of mist) {
+          const ph = (t * 0.5 + m.p) % 1;
+          const mx = fallX + Math.round(m.x * ph);
+          const my = poolY - 1 - Math.round(ph * (H * 0.18));
+          c.globalAlpha = 0.25 * (1 - ph);
+          R(c, mx, my, 2, 2, C.glow);
+        }
+        c.globalAlpha = 1;
+
+        for (const p of pines) drawPine(c, Math.round(p.x), p.base, p.h, p.c);
+      },
+    };
+  }
+
+  // Замок: башни с окнами, летучие мыши и лунная дорожка.
+  function castle(W, H) {
+    const horizon = Math.round(H * 0.8);
+    const stars = makeStars(W, Math.max(4, horizon - 6), 0.28);
+    const moonR = Math.max(3, Math.round(H * 0.1));
+    const moonX = Math.round(W * 0.2);
+    const moonY = Math.max(6, Math.round(horizon * 0.3));
+    const bats = [];
+    for (let i = 0; i < 4; i++) {
+      bats.push({ x: rnd(0, W), y: rnd(3, Math.max(4, Math.round(horizon * 0.65))), v: rnd(4, 9), p: rnd(0, 6.28) });
+    }
+    const castleX = Math.round(W * 0.66);
+    const castleBase = horizon + 3;
+    const keepH = Math.max(14, Math.round(H * 0.36));
+
+    return {
+      id: 'castle',
+      name: 'замок',
+      draw(c, t) {
+        drawStars(c, stars, t);
+        drawMoon(c, moonX, moonY, moonR, t);
+        drawHill(c, W, H, horizon, Math.round(H * 0.06), 0.024, 1.4, C.deep);
+        drawHill(c, W, H, horizon + 3, Math.round(H * 0.04), 0.04, 3.3, C.dark);
+
+        for (let i = 0; i < 10; i++) {
+          const p = i / 10;
+          const px = Math.round(W * 0.05 + p * castleX * 0.82);
+          const py = Math.round(H - 3 - p * (H - 3 - castleBase) + Math.sin(p * 6 + t * 0.2));
+          R(c, px, py, 3, 1, C.line);
+        }
+
+        drawCastle(c, castleX, castleBase, keepH, t);
+
+        for (const b of bats) {
+          const x = wrap(b.x + t * b.v, -8, W + 8);
+          const y = b.y + Math.round(Math.sin(t * 0.9 + b.p) * 2);
+          drawBat(c, x, y, t, b.p);
+        }
+      },
+    };
+  }
+
+  function drawCastle(c, x, baseY, h, t) {
+    const wallH = Math.max(6, Math.round(h * 0.5));
+    R(c, x - 14, baseY - wallH, 29, wallH, C.dark);
+    R(c, x - 14, baseY - wallH, 29, 1, C.mid);
+    for (let i = -14; i < 15; i += 4) R(c, x + i, baseY - wallH - 2, 2, 2, C.dark);
+
+    const towers = [
+      { dx: -15, w: 7, h: h },
+      { dx: 8, w: 7, h: h - 2 },
+      { dx: -4, w: 10, h: h + 2 },
+    ];
+    towers.forEach((tw, ti) => {
+      const ty = baseY - tw.h;
+      R(c, x + tw.dx, ty, tw.w, tw.h, C.dark);
+      R(c, x + tw.dx, ty, tw.w, 1, C.mid);
+      R(c, x + tw.dx - 1, ty - 1, tw.w + 2, 1, C.mid);
+      for (let i = 0; i < Math.max(2, Math.round(tw.w / 2)); i++) {
+        const half = Math.max(0, Math.round(tw.w / 2) - i);
+        R(c, x + tw.dx + Math.round(tw.w / 2) - half, ty - 2 - i, half * 2 + 1, 1, C.dim);
+      }
+      const on = Math.sin(t * 1.6 + ti * 1.7) > -0.3;
+      const wx = x + tw.dx + Math.round(tw.w / 2) - 1;
+      const wy = ty + Math.round(tw.h * 0.35);
+      R(c, wx, wy, 2, 3, on ? C.glow : C.deep);
+      if (on) {
+        c.globalAlpha = 0.18;
+        pxCircle(c, wx + 1, wy + 1, 4, C.green);
+        c.globalAlpha = 1;
+      }
+    });
+
+    R(c, x - 3, baseY - Math.round(wallH * 0.55), 6, Math.round(wallH * 0.55), C.deep);
+    R(c, x - 2, baseY - Math.round(wallH * 0.55), 4, 2, C.line);
+    for (let i = -10; i <= 10; i += 5) {
+      const lit = Math.sin(t * 1.9 + i) > 0.05;
+      R(c, x + i, baseY - Math.round(wallH * 0.78), 2, 2, lit ? C.soft : C.deep);
+    }
+  }
+
+  function drawBat(c, x, y, t, p) {
+    const up = Math.sin(t * 9 + p) > 0;
+    R(c, x, y, 1, 2, C.dark);
+    if (up) {
+      R(c, x - 3, y - 1, 2, 1, C.line);
+      R(c, x - 2, y, 1, 1, C.dark);
+      R(c, x + 2, y - 1, 2, 1, C.line);
+      R(c, x + 1, y, 1, 1, C.dark);
+    } else {
+      R(c, x - 3, y + 1, 2, 1, C.line);
+      R(c, x - 2, y, 1, 1, C.dark);
+      R(c, x + 2, y + 1, 2, 1, C.line);
+      R(c, x + 1, y, 1, 1, C.dark);
+    }
+  }
+
   /* ---------- движок ---------- */
 
   const SCENES = [
@@ -1073,6 +1435,11 @@
     { id: 'desert', make: desert },
     { id: 'train', make: train },
     { id: 'rain', make: rain },
+    { id: 'aurora', make: aurora },
+    { id: 'balloon', make: balloon },
+    { id: 'windmill', make: windmill },
+    { id: 'waterfall', make: waterfall },
+    { id: 'castle', make: castle },
   ];
 
   let W = 0;

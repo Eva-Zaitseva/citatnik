@@ -47,7 +47,7 @@ page_open('daily', 'Цитата дня', $stats, $user, [
             <blockquote class="daily__quote"><?= e($daily['text']) ?></blockquote>
             <div class="daily__meta">
                 <div class="daily__who">
-                    <img class="daily__avatar" src="<?= e(pixel_avatar($daily['author'])) ?>" alt="" width="42" height="42">
+                    <img class="daily__avatar" src="<?= e(quote_avatar($daily)) ?>" alt="" width="42" height="42">
                     <div class="daily__by">
                         <p class="daily__author">— <?= e($daily['author']) ?></p>
                         <p class="daily__source"><?= $daily['source'] !== '' ? e($daily['source']) : '#' . e($daily['tags'][0] ?? 'цитата') ?></p>
