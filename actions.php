@@ -29,8 +29,9 @@ try {
         case 'vote':
             $id = (int) ($_POST['id'] ?? 0);
             $dir = (int) ($_POST['dir'] ?? 0);
+            $voteUser = current_user();
             if ($id > 0 && in_array($dir, [-1, 1], true)) {
-                vote_quote($db, $id, (string) $_SESSION['voter'], $dir);
+                vote_quote($db, $id, current_voter_key($voteUser), $dir, $voteUser['id'] ?? null);
                 flash($dir === 1 ? 'Голос «нравится» учтён' : 'Голос «не нравится» учтён');
             }
             break;

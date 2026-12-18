@@ -43,7 +43,7 @@ function feed_url(array $overrides = []): string
 $result = fetch_quotes($db, ['q' => $q, 'tag' => $tag, 'sort' => $sort, 'page' => $page]);
 $page = $result['page'];
 $baseParams['page'] = $page;
-$votesMap = fetch_user_votes($db, (string) $_SESSION['voter'], array_column($result['items'], 'id'));
+$votesMap = fetch_user_votes($db, current_voter_key($user), array_column($result['items'], 'id'));
 $authorCounts = fetch_author_counts($db);
 $daily = fetch_daily_quote($db, date('Y-m-d'), false);
 

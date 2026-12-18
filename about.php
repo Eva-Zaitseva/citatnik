@@ -46,7 +46,7 @@ page_open('about', 'О проекте', $stats, $user, [
             <div class="feature"><b>Рейтинг</b><span>Лайк или дизлайк сохраняется в таблице votes, счётчик пересчитывается запросом, работает сортировка «по рейтингу».</span></div>
             <div class="feature"><b>Экспорт</b><span>Копирование в буфер, скачивание .txt и PNG 1080×1080 для соцсетей.</span></div>
             <div class="feature"><b>Гостевая</b><span>Записи хранятся в PostgreSQL, доступны без регистрации; свои сообщения можно удалить из профиля.</span></div>
-            <div class="feature"><b>Профили</b><span>Регистрация по логину и паролю, выбор одного из 12 пиксельных аватаров, подписки и цитаты участника.</span></div>
+            <div class="feature"><b>Профили</b><span>Регистрация по логину и паролю, выбор одного из 12 пиксельных аватаров, подписки, цитаты участника, понравившиеся цитаты и дизлайки.</span></div>
             <div class="feature"><b>Адаптив</b><span>Три колонки на десктопе, две на планшете, одна на телефоне.</span></div>
         </div>
 
@@ -70,7 +70,7 @@ page_open('about', 'О проекте', $stats, $user, [
                 <tr><td><code>quotes</code></td><td>цитаты архива</td><td>id, text, author, source, added_at, rating, user_id</td></tr>
                 <tr><td><code>tags</code></td><td>справочник тегов</td><td>id, name</td></tr>
                 <tr><td><code>quote_tags</code></td><td>связь «многие ко многим»</td><td>quote_id, tag_id</td></tr>
-                <tr><td><code>votes</code></td><td>голоса посетителей</td><td>quote_id, voter, value</td></tr>
+                <tr><td><code>votes</code></td><td>голоса посетителей</td><td>quote_id, voter, user_id, value</td></tr>
                 <tr><td><code>guestbook</code></td><td>записи гостевой</td><td>id, name, text, added_at, user_id</td></tr>
                 <tr><td><code>users</code></td><td>профили участников</td><td>id, name, password_hash, avatar_key, created_at</td></tr>
                 <tr><td><code>follows</code></td><td>подписки участников</td><td>follower_id, following_id</td></tr>

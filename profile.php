@@ -56,6 +56,8 @@ $isSelf = $viewerId > 0 && $viewerId === $pid;
 $viewerFollows = $viewerId > 0 && !$isSelf && is_following($db, $viewerId, $pid);
 $followers = fetch_follow_users($db, $pid, 'followers', 24);
 $following = fetch_follow_users($db, $pid, 'following', 24);
+$likedQuotes = fetch_user_vote_quotes($db, $pid, 1, 50);
+$dislikedQuotes = fetch_user_vote_quotes($db, $pid, -1, 50);
 
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $result = fetch_quotes($db, ['user_id' => $pid, 'sort' => 'new', 'page' => $page]);
@@ -64,7 +66,7 @@ $total = $result['total'];
 $pages = $result['pages'];
 $start = $total ? ($page - 1) * 6 + 1 : 0;
 $end = $total ? min($start + 5, $total) : 0;
-$votesMap = fetch_user_votes($db, (string) $_SESSION['voter'], array_column($result['items'], 'id'));
+$votesMap = fetch_user_votes($db, current_voter_key($viewer), array_column($result['items'], 'id'));
 $authorCounts = fetch_author_counts($db);
 $avatarKey = normalize_avatar_key($profile['avatar_key'] ?? 'pixel');
 $returnTo = 'profile.php?id=' . $pid;
@@ -191,6 +193,32 @@ page_open('people', 'Профиль', $stats, $viewer, [
             <?php else: ?>
                 <p class="mini-people__empty">Участник пока ни на кого не подписан.</p>
             <?php endif; ?>
+        </section>
+    </div>
+
+    <div class="profile-opinions">
+        <section class="panel" aria-labelledby="likedLabel">
+            <div class="panel__head">
+                <span id="likedLabel">Понравившиеся цитаты</span>
+                <span class="panel__meta" title="Цитаты, которым участник поставил ▲"><?= count($likedQuotes) ?></span>
+            </div>
+            <?php render_vote_quote_list(
+                $likedQuotes,
+                1,
+                $isSelf ? 'Вы ещё не отметили ни одной цитаты значком ▲.' : 'Участник пока не отметил понравившихся цитат.'
+            ); ?>
+        </section>
+
+        <section class="panel" aria-labelledby="dislikedLabel">
+            <div class="panel__head">
+                <span id="dislikedLabel">Пониженный рейтинг</span>
+                <span class="panel__meta" title="Цитаты, которым участник поставил ▼"><?= count($dislikedQuotes) ?></span>
+            </div>
+            <?php render_vote_quote_list(
+                $dislikedQuotes,
+                -1,
+                $isSelf ? 'Вы ещё не понижали рейтинг цитат.' : 'Участник пока не понижал рейтинг цитат.'
+            ); ?>
         </section>
     </div>
 

@@ -18,7 +18,7 @@ $profile = $user ? fetch_user_profile($db, (int) $user['id']) : null;
 $ownVotes = 0;
 if ($user) {
     $stmt = $db->prepare('SELECT count(*) FROM votes WHERE voter = :voter');
-    $stmt->execute(['voter' => (string) $_SESSION['voter']]);
+    $stmt->execute(['voter' => current_voter_key($user)]);
     $ownVotes = (int) $stmt->fetchColumn();
 }
 
