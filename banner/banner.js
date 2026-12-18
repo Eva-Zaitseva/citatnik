@@ -1539,7 +1539,7 @@
 
     if (rerollBtn) {
       rerollBtn.textContent = '↻ ' + scene.name + ' · ' + PALETTES[paletteIndex].label;
-      rerollBtn.title = 'Другой случайный пейзаж и цветовая палитра';
+      rerollBtn.title = 'Другой пейзаж и палитра — без повторов последних обновлений';
     }
 
     if (reduced) {
@@ -1550,26 +1550,96 @@
     }
   }
 
-  function nextIndex() {
-    if (SCENES.length < 2) return 0;
-    let i;
-    do {
-      i = irnd(0, SCENES.length - 1);
-    } while (i === sceneIndex);
-    return i;
+  /* ---------- память недавних сцен и палитр ---------- */
+
+  const HISTORY_KEY = 'citatnik.banner.recent.v1';
+  const SCENE_MEMORY = 6;      // не показывать последние 6 сцен
+  const PALETTE_MEMORY = 3;    // не показывать последние 3 палитры
+  const SCENE_HISTORY_MAX = 10;
+  const PALETTE_HISTORY_MAX = 6;
+  let recentScenes = [];
+  let recentPalettes = [];
+
+  function normalizeHistory(list, ids, max) {
+    const result = [];
+    if (!Array.isArray(ids)) return result;
+    for (const id of ids) {
+      if (typeof id !== 'string' || result.includes(id)) continue;
+      if (!list.some((item) => item.id === id)) continue;
+      result.push(id);
+      if (result.length >= max) break;
+    }
+    return result;
   }
 
-  function nextPalette() {
-    if (PALETTES.length < 2) return 0;
-    let i;
-    do {
-      i = irnd(0, PALETTES.length - 1);
-    } while (i === paletteIndex);
-    return i;
+  function loadHistory() {
+    try {
+      const raw = window.localStorage.getItem(HISTORY_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      recentScenes = normalizeHistory(SCENES, data && data.scenes, SCENE_HISTORY_MAX);
+      recentPalettes = normalizeHistory(PALETTES, data && data.palettes, PALETTE_HISTORY_MAX);
+    } catch {
+      recentScenes = [];
+      recentPalettes = [];
+    }
   }
+
+  function saveHistory() {
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify({
+        scenes: recentScenes.slice(0, SCENE_HISTORY_MAX),
+        palettes: recentPalettes.slice(0, PALETTE_HISTORY_MAX),
+      }));
+    } catch { /* localStorage может быть недоступен */ }
+  }
+
+  function remember(sceneId, paletteId) {
+    recentScenes = [sceneId, ...recentScenes.filter((id) => id !== sceneId)].slice(0, SCENE_HISTORY_MAX);
+    recentPalettes = [paletteId, ...recentPalettes.filter((id) => id !== paletteId)].slice(0, PALETTE_HISTORY_MAX);
+    saveHistory();
+  }
+
+  function recentIndices(list, ids, limit) {
+    return ids.slice(0, limit)
+      .map((id) => list.findIndex((item) => item.id === id))
+      .filter((index) => index >= 0);
+  }
+
+  function pickFreshIndex(total, currentIndex, recentList) {
+    if (total <= 1) return 0;
+    const blocked = new Set(recentList);
+    if (currentIndex >= 0) blocked.add(currentIndex);
+    let pool = [];
+    for (let i = 0; i < total; i++) {
+      if (!blocked.has(i)) pool.push(i);
+    }
+    if (!pool.length) {
+      for (let i = 0; i < total; i++) {
+        if (i !== currentIndex) pool.push(i);
+      }
+    }
+    if (!pool.length) pool = [0];
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function chooseFreshPair() {
+    const scenePool = recentIndices(SCENES, recentScenes, SCENE_MEMORY);
+    const palettePool = recentIndices(PALETTES, recentPalettes, PALETTE_MEMORY);
+    return [
+      pickFreshIndex(SCENES.length, sceneIndex, scenePool),
+      pickFreshIndex(PALETTES.length, paletteIndex, palettePool),
+    ];
+  }
+
+  loadHistory();
 
   if (rerollBtn) {
-    rerollBtn.addEventListener('click', () => build(nextIndex(), nextPalette()));
+    rerollBtn.addEventListener('click', () => {
+      const [nextScene, nextPalette] = chooseFreshPair();
+      build(nextScene, nextPalette);
+      remember(SCENES[nextScene].id, PALETTES[nextPalette].id);
+    });
   }
 
   window.addEventListener('resize', () => {
@@ -1577,7 +1647,13 @@
     resizeTimer = setTimeout(() => {
       const size = measure();
       if (size.w !== W || size.h !== H) {
-        build(sceneIndex < 0 ? nextIndex() : sceneIndex, sceneIndex < 0 ? nextPalette() : paletteIndex);
+        if (sceneIndex < 0) {
+          const [nextScene, nextPalette] = chooseFreshPair();
+          build(nextScene, nextPalette);
+          remember(SCENES[nextScene].id, PALETTES[nextPalette].id);
+        } else {
+          build(sceneIndex, paletteIndex);
+        }
       }
     }, 160);
   });
@@ -1585,9 +1661,16 @@
   const params = new URLSearchParams(window.location.search);
   const wanted = params.get('scene') || window.location.hash.replace(/^#/, '');
   const wantedPalette = params.get('palette') || '';
-  let startIndex = wanted ? SCENES.findIndex((s) => s.id === wanted) : -1;
-  let startPalette = wantedPalette ? PALETTES.findIndex((p) => p.id === wantedPalette) : -1;
-  if (startIndex < 0) startIndex = irnd(0, SCENES.length - 1);
-  if (startPalette < 0) startPalette = irnd(0, PALETTES.length - 1);
+  const explicitScene = wanted ? SCENES.findIndex((s) => s.id === wanted) : -1;
+  const explicitPalette = wantedPalette ? PALETTES.findIndex((p) => p.id === wantedPalette) : -1;
+
+  const startIndex = explicitScene >= 0
+    ? explicitScene
+    : pickFreshIndex(SCENES.length, -1, recentIndices(SCENES, recentScenes, SCENE_MEMORY));
+  const startPalette = explicitPalette >= 0
+    ? explicitPalette
+    : pickFreshIndex(PALETTES.length, -1, recentIndices(PALETTES, recentPalettes, PALETTE_MEMORY));
+
   build(startIndex, startPalette);
+  remember(SCENES[startIndex].id, PALETTES[startPalette].id);
 })();
