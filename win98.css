@@ -1231,6 +1231,11 @@ mark { padding: 0 2px; background: #ffff66; color: #000; }
 .prose li { margin-bottom: 2px; }
 .prose code, .prose kbd { color: #000; font: 9.5px/1.4 var(--mono); }
 .prose code { padding: 0 2px; border: 1px solid #c0c0c0; background: #f0f0f0; }
+.prose .data-table { width: 100%; border-collapse: collapse; margin: 2px 0 6px; font-size: 9.5px; line-height: 1.45; background: #fff; }
+.prose .data-table th, .prose .data-table td { border: 1px solid #b0b0a8; padding: 4px 6px; text-align: left; vertical-align: top; }
+.prose .data-table th { background: #d4d0c8; color: #000; font: 700 9px/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; }
+.prose .data-table td:first-child { white-space: nowrap; width: 1%; }
+.prose .data-table td:nth-child(2) { width: 28%; }
 
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 5px; }
 .feature { padding: 6px 7px; border: 1px solid #808080; background: var(--face2); }
