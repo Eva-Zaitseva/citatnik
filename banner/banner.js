@@ -20,21 +20,66 @@
   const FPS = 12;        // частота кадров — ретро-дёрганье
   const FRAME = 1 / FPS;
 
-  // Палитра сайта
-  const C = {
-    bg: '#070d06',
-    deep: '#0c1509',
-    dark: '#152310',
-    mid: '#1e3016',
-    line: '#2c421d',
-    dim: '#3d5a28',
-    base: '#4a6a2d',
-    soft: '#628f37',
-    green: '#7fb24a',
-    lime: '#96c95c',
-    glow: '#bfe28a',
-    bright: '#d9ecbb',
-  };
+  // Цветовые палитры: одна и та же сцена может рисоваться в шести темах
+  const PALETTES = [
+    {
+      id: 'forest',
+      label: 'лес',
+      colors: {
+        bg: '#070d06', deep: '#0c1509', dark: '#152310', mid: '#1e3016',
+        line: '#2c421d', dim: '#3d5a28', base: '#4a6a2d', soft: '#628f37',
+        green: '#7fb24a', lime: '#96c95c', glow: '#bfe28a', bright: '#d9ecbb',
+      },
+    },
+    {
+      id: 'midnight',
+      label: 'ночь',
+      colors: {
+        bg: '#050a17', deep: '#0a1428', dark: '#112144', mid: '#19315f',
+        line: '#24467f', dim: '#3562a6', base: '#4a82c4', soft: '#6fa9e0',
+        green: '#8ed2f7', lime: '#b5e7ff', glow: '#dcf5ff', bright: '#f4fcff',
+      },
+    },
+    {
+      id: 'sunset',
+      label: 'закат',
+      colors: {
+        bg: '#160711', deep: '#250d1d', dark: '#3c152b', mid: '#59203c',
+        line: '#7b2b48', dim: '#a23c50', base: '#cc584f', soft: '#ef7d48',
+        green: '#ff9d54', lime: '#ffc573', glow: '#ffe0a3', bright: '#fff6e6',
+      },
+    },
+    {
+      id: 'autumn',
+      label: 'осень',
+      colors: {
+        bg: '#120c05', deep: '#1f1509', dark: '#342410', mid: '#4d3719',
+        line: '#674b21', dim: '#8d672b', base: '#b88635', soft: '#dfa845',
+        green: '#f3c35b', lime: '#ffdf8d', glow: '#ffefc4', bright: '#fffbe9',
+      },
+    },
+    {
+      id: 'ice',
+      label: 'лёд',
+      colors: {
+        bg: '#061217', deep: '#0b1e27', dark: '#12313e', mid: '#1b4a5d',
+        line: '#28687d', dim: '#3b8fa2', base: '#58b6bd', soft: '#7ed7d4',
+        green: '#a8f1e6', lime: '#cdfbf2', glow: '#e8fffb', bright: '#ffffff',
+      },
+    },
+    {
+      id: 'neon',
+      label: 'неон',
+      colors: {
+        bg: '#090615', deep: '#120a28', dark: '#1e1142', mid: '#301a68',
+        line: '#47258e', dim: '#6b39bd', base: '#9949e3', soft: '#d24ee6',
+        green: '#ff4fd0', lime: '#56f7ff', glow: '#bdfcff', bright: '#ffffff',
+      },
+    },
+  ];
+
+  // Текущая палитра; подменяется при сборке сцены и в каждом кадре
+  let C = PALETTES[0].colors;
 
   /* ---------- утилиты ---------- */
 
@@ -1446,6 +1491,7 @@
   let H = 0;
   let scene = null;
   let sceneIndex = -1;
+  let paletteIndex = 0;
   let startedAt = 0;
   let lastPaint = -1;
   let raf = 0;
@@ -1460,6 +1506,7 @@
   }
 
   function paint(t) {
+    C = PALETTES[paletteIndex].colors;
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
     scene.draw(ctx, t);
@@ -1475,7 +1522,7 @@
     raf = requestAnimationFrame(frame);
   }
 
-  function build(index) {
+  function build(index, nextPalette = 0) {
     const size = measure();
     W = size.w;
     H = size.h;
@@ -1484,13 +1531,15 @@
     ctx.imageSmoothingEnabled = false;
 
     sceneIndex = index;
+    paletteIndex = Math.max(0, Math.min(PALETTES.length - 1, nextPalette));
+    C = PALETTES[paletteIndex].colors;
     scene = SCENES[index].make(W, H);
     startedAt = performance.now();
     lastPaint = -1;
 
     if (rerollBtn) {
-      rerollBtn.textContent = '↻ ' + scene.name;
-      rerollBtn.title = 'Другой случайный пейзаж';
+      rerollBtn.textContent = '↻ ' + scene.name + ' · ' + PALETTES[paletteIndex].label;
+      rerollBtn.title = 'Другой случайный пейзаж и цветовая палитра';
     }
 
     if (reduced) {
@@ -1510,21 +1559,35 @@
     return i;
   }
 
+  function nextPalette() {
+    if (PALETTES.length < 2) return 0;
+    let i;
+    do {
+      i = irnd(0, PALETTES.length - 1);
+    } while (i === paletteIndex);
+    return i;
+  }
+
   if (rerollBtn) {
-    rerollBtn.addEventListener('click', () => build(nextIndex()));
+    rerollBtn.addEventListener('click', () => build(nextIndex(), nextPalette()));
   }
 
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const size = measure();
-      if (size.w !== W || size.h !== H) build(sceneIndex < 0 ? nextIndex() : sceneIndex);
+      if (size.w !== W || size.h !== H) {
+        build(sceneIndex < 0 ? nextIndex() : sceneIndex, sceneIndex < 0 ? nextPalette() : paletteIndex);
+      }
     }, 160);
   });
 
   const params = new URLSearchParams(window.location.search);
   const wanted = params.get('scene') || window.location.hash.replace(/^#/, '');
+  const wantedPalette = params.get('palette') || '';
   let startIndex = wanted ? SCENES.findIndex((s) => s.id === wanted) : -1;
+  let startPalette = wantedPalette ? PALETTES.findIndex((p) => p.id === wantedPalette) : -1;
   if (startIndex < 0) startIndex = irnd(0, SCENES.length - 1);
-  build(startIndex);
+  if (startPalette < 0) startPalette = irnd(0, PALETTES.length - 1);
+  build(startIndex, startPalette);
 })();
